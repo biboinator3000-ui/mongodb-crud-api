@@ -1,3 +1,34 @@
+# პორტფოლიო — React + Express + MongoDB
+
+Full Stack პორტფოლიო საიტი, რომელიც აერთიანებს კურსის ყველა დავალებას:
+
+| ლექცია | რა არის გაკეთებული |
+|---|---|
+| 1 | რამდენიმე გვერდი (მთავარი, პროექტები, კონტაქტი...), სემანტიკური თეგები (`header`, `nav`, `main`, `section`, `article`, `footer`, `address`) |
+| 2 | სტილები **Tailwind CSS**-ით, Google Fonts (Noto Sans Georgian) |
+| 3 | სრულად რესპონსიული, მობილურზე ბურგერ მენიუ |
+| 5 | ბურგერ მენიუ მუშაობს JS-ით; **თანამშრომლები** — `jsonplaceholder.typicode.com/users`; დამატებით: ბლოგი — `GET /posts`, `GET /posts/:id/comments`, `POST /posts` |
+| 6 | **React**, კომპონენტებად დაყოფილი, მრავალჯერადი ქარდები (`ProjectCard`, `UserCard`, `PostCard`, `SkillCard`, `TaskItem`) |
+| 7 | **react-router** (6 გვერდი + 404), jsonplaceholder მონაცემები, **ძებნა** პროექტებზე, დავალებებზე, თანამშრომლებსა და ბლოგზე |
+| 9–11 | **Express** ბექენდი, CRUD (GET/POST/PUT/PATCH/DELETE) 3 რესურსზე, მონაცემები **MongoDB**-ში |
+
+## ფრონტენდი (`client/`)
+
+```
+client/src/
+  App.jsx            — როუტები
+  api.js             — fetch ფუნქციები (საკუთარი API + jsonplaceholder)
+  hooks/useFetch.js  — loading / error მდგომარეობები
+  components/        — Header (ბურგერ მენიუ), Footer, ქარდები, ფორმები, UI
+  pages/             — Home, Projects, Tasks, Team, Blog, Contact, NotFound
+  data/profile.js    — პირადი ინფორმაცია (სახელი, უნარები...)
+```
+
+- `npm run build` — ფრონტენდის აწყობა (`client/dist`), შემდეგ `npm start` და საიტი იხსნება http://localhost:3001-ზე
+- `npm run dev:client` — React-ის dev სერვერი (http://localhost:5173), `/api` გადადის Express-ზე (საჭიროა `npm start` პარალელურად)
+
+---
+
 # CRUD API — Express + MongoDB (Mongoose)
 
 REST API სამი რესურსით: **მომხმარებლები**, **პროექტები** და **დავალებები (tasks)**. ყველა მონაცემი ინახება MongoDB-ში.

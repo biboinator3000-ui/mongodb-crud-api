@@ -6,7 +6,10 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client",
+    "seed": "node seed.js"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

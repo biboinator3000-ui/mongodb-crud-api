@@ -1,4 +1,6 @@
 require('dotenv').config();
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const mongoose = require('mongoose');
 
@@ -17,7 +19,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/', (req, res) => {
+app.get('/api', (req, res) => {
   res.json({
     message: 'CRUD API მუშაობს',
     resources: ['/api/users', '/api/projects', '/api/tasks'],
@@ -28,10 +30,20 @@ app.use('/api/users', userRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/tasks', taskRoutes);
 
-// უცნობი მისამართი
-app.use((req, res) => {
+// უცნობი API მისამართი
+app.use('/api', (req, res) => {
   res.status(404).json({ message: 'მისამართი ვერ მოიძებნა' });
 });
+
+// React ფრონტენდი (client/dist) — npm run build-ის შემდეგ
+const clientDist = path.join(__dirname, 'client', 'dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  // SPA: ყველა სხვა GET მოთხოვნა აბრუნებს index.html-ს (react-router)
+  app.get('/{*splat}', (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+} else {
+  app.get('/', (req, res) => res.redirect('/api'));
+}
 
 async function start() {
   const mongoURI = process.env.MONGO_URI;
